@@ -50,12 +50,12 @@ OPS replaces auxiliary engines but not the boilers that heat cargo and drive pum
 
 - Long-haul and cabotage cargo calls in 2025 from ANTAQ's *Estatístico Aquaviário*, with berth, time at berth, cargo type and IMO number ([ANTAQ panel](https://web3.antaq.gov.br/ea/sense/index.html)).
 - Cleaning log in `D.summary.log`: 43,964 cargo long-haul and cabotage calls; 9,862 calls at an offshore support base excluded; 41 duplicate records removed; 2,576 without IMO and without DWT; 636 with invalid time at berth; 251 without a segment; 417 with DWT that could not be imputed; 30,181 calls used. DWT was imputed for 642 calls and segment for 869. The page text says the unused identified-ship calls are mainly an offshore support base, calls without a vessel identifier (mostly barges), the 41 duplicates, and calls without a valid time at berth.
-- Ships that also operate in the EU: calls whose IMO number appears on the EU MRV 2025 list (EMSA, [THETIS-MRV](https://mrv.emsa.europa.eu/)). The page states that this does **not** mean the Brazilian call came from Europe, and that the European shore-power obligation applies to container and passenger ships; for tankers and bulk carriers, being on the EU MRV list does not mean the ship has an OPS socket. Each berth has an `eu` field (percentage). `D.summary.eu` is 46.9. TODO: confirm in a sentence whether 46.9 is the national share of calls (or of CO₂) by ships also on that list.
+- Ships that also operate in the EU: calls whose IMO number appears on the EU MRV 2025 list (EMSA, [THETIS-MRV](https://mrv.emsa.europa.eu/)). The page states that this does **not** mean the Brazilian call came from Europe, and that the European shore-power obligation applies to container and passenger ships; for tankers and bulk carriers, being on the EU MRV list does not mean the ship has an OPS socket. Each berth has an `eu` field (percentage). `D.summary.eu` is 46.9, the national share (%) of calls by ships also on that list (it equals the call-weighted mean of the segment `eu` values).
 
 ### Calculation
 
 - Auxiliary-engine power at berth by ship type and size class, from the archetypes in the [Fourth IMO GHG Study 2020](https://www.imo.org/en/ourwork/Environment/Pages/Fourth-IMO-Greenhouse-Gas-Study-2020.aspx).
-- OPS-avoidable CO₂ = auxiliary-engine CO₂ (195 g/kWh × 3.114 t CO₂/t fuel) minus grid emissions for the same energy, at 0.03 t CO₂/MWh, described as the order of magnitude of the monthly average SIN factors published by MCTI for 2025. The table uses `FE = 0.03` and displays avoidable tonnes as `aux − mwh × FE` (rounded to the nearest 100 t).
+- OPS-avoidable CO₂ = auxiliary-engine CO₂ (195 g/kWh × 3.114 t CO₂/t fuel) minus grid emissions for the same energy, at 0.0461 t CO₂/MWh, the 2025 annual average SIN factor published by MCTI ([gov.br/mcti, "Fator médio – Inventários corporativos"](https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/sirene/dados-e-ferramentas/fatores-de-emissao)). The table uses `FE = 0.0461` and displays avoidable tonnes as `aux − mwh × FE` (rounded to the nearest 100 t).
 - Validation stated on the page: at Porto do Itaqui, the result is 2.9% below the inventory made from the port authority's (EMAP) call records.
 
 Berths are ranked by auxiliary-engine CO₂ (`aux`). Coordinates on the map are those of the installation, not of each berth.
@@ -87,8 +87,6 @@ Metadata in [`CITATION.cff`](CITATION.cff).
 
 Cunha, D. R. (2026). Atlas de Prioridade de OPS no Brasil: CO₂ dos motores auxiliares por berço, 2025. https://ops-priority-atlas-br.vercel.app
 
-(The citation on the live page does not yet include the URL.)
-
 ## Licence
 
-Analysis and presentation © 2026 Darliane Ribeiro Cunha, [CC BY 4.0](LICENSE) (confirmed). The live page does not yet show a licence line; add one when you publish this README. ANTAQ-derived call statistics remain subject to ANTAQ's open-data terms (the consolidated Brazil Port Data tables use ODbL). EMSA THETIS-MRV and the IMO study remain under their own terms.
+Analysis and presentation © 2026 Darliane Ribeiro Cunha, [CC BY 4.0](LICENSE). The live page shows the same licence line. ANTAQ-derived call statistics remain subject to ANTAQ's open-data terms (the consolidated Brazil Port Data tables use ODbL). EMSA THETIS-MRV and the IMO study remain under their own terms.
