@@ -70,7 +70,7 @@ python3 -m http.server
 
 Open `http://localhost:8000`. Deployment is a static Vercel project (`vercel.json` sets `cleanUrls`).
 
-The scripts that built `D` from ANTAQ and MRV extracts are not in this repository (they were removed in earlier commits). TODO: say whether you will publish them, and where.
+The scripts that built `D` from ANTAQ and MRV extracts are not in this repository.
 
 ## Limitations
 

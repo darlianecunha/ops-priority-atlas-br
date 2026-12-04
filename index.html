@@ -210,8 +210,8 @@ const X=lon=>(lon-G.LON0)*G.sx,Y=lat=>(G.LAT0-lat)*G.sy;
 const Z=G.Z,IN=G.ins;
 const inZ=o=>o.lon>=Z.lon0&&o.lon<=Z.lon1&&o.lat<=Z.lat0&&o.lat>=Z.lat1;
 const IX=lon=>IN.x+(X(lon)-IN.zx)*IN.k,IY=lat=>IN.y+(Y(lat)-IN.zy)*IN.k;
-const inst={};for(const o of D.inst)inst[o.cd]={...o,aux:0,n:0};
-for(const b of TOP){inst[b.cd].aux+=b.aux;inst[b.cd].n++}
+const inst={};for(const o of D.inst)inst[o.cd]={...o,aux:0,mwh:0,n:0};
+for(const b of TOP){inst[b.cd].aux+=b.aux;inst[b.cd].mwh+=b.mwh;inst[b.cd].n++}
 const I=Object.values(inst).sort((a,b)=>b.aux-a.aux),mx=I[0].aux;
 const R=o=>o.aux?5+Math.sqrt(o.aux/mx)*24:4.5;
 const dot=(o,x,y)=>`<circle class="pt" data-cd="${o.cd}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${R(o).toFixed(1)}" fill="${o.aux?'#d6127e':'var(--grey)'}" fill-opacity="${o.aux?.88:.6}" stroke="var(--paper)" stroke-width="${o.aux?1.5:.8}"/>`;
@@ -241,7 +241,7 @@ ${mainI.slice().reverse().map(o=>dot(o,X(o.lon),Y(o.lat))).join('')}${labels(mai
 svg.querySelectorAll('text.lb').forEach(e=>e.classList.add('on'));
 const tip=$('tip'),box=$('mapbox');
 svg.addEventListener('mousemove',e=>{const c=e.target.closest('[data-cd]');if(!c){tip.style.display='none';return}const o=inst[c.dataset.cd];
- tip.innerHTML=`<b>${o.inst}</b> (${o.uf})`+(o.n?`<br>${o.n} ${o.n>1?'berços':'berço'} entre os ${K} primeiros<br>${f0(o.aux)} t de CO2 evitável por ano nesses berços`:'');
+ tip.innerHTML=`<b>${o.inst}</b> (${o.uf})`+(o.n?`<br>${o.n} ${o.n>1?'berços':'berço'} entre os ${K} primeiros<br>${f0(Math.round((o.aux-o.mwh*FE)/100)*100)} t de CO2 evitável por ano nesses berços`:'');
  const r=box.getBoundingClientRect();tip.style.display='block';tip.style.left=Math.max(0,Math.min(e.clientX-r.left+12,r.width-270))+'px';tip.style.top=(e.clientY-r.top+12)+'px'});
 svg.addEventListener('mouseleave',()=>tip.style.display='none');
 // curve
