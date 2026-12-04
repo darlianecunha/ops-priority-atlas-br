@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Atlas de Prioridade de OPS no Brasil: CO2 dos motores auxiliares por berco, 2025"
+abstract: "Interactive atlas ranking Brazilian cargo berths by the at-berth CO2 that onshore power supply (OPS) could avoid, using 2025 ANTAQ vessel calls and auxiliary-engine archetypes from the Fourth IMO GHG Study 2020."
+authors:
+  - family-names: "Cunha"
+    given-names: "Darliane Ribeiro"
+    orcid: "https://orcid.org/0000-0003-2548-1237"
+date-released: "2026-11-23"
+license: CC-BY-4.0
+repository-code: "https://github.com/darlianecunha/ops-priority-atlas-br"
+url: "https://ops-priority-atlas-br.vercel.app"
+keywords:
+  - brazil
+  - ports
+  - shore-power
+  - ops
+  - co2-emissions
+  - antaq
