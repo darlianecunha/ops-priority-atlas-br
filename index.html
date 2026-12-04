@@ -169,7 +169,7 @@ footer p{color:var(--mut);font-size:14px;margin:6px 0}
 </ul></div>
    <div><h3>Cálculo</h3><ul>
     <li>Potência dos motores auxiliares na atracação por tipo de navio e faixa de porte, segundo os arquétipos do Fourth IMO GHG Study 2020.</li>
-    <li>CO2 evitável = CO2 dos motores auxiliares (195 g/kWh × 3,114 t CO2/t) menos a emissão da rede para a mesma energia, com 0,03 t CO2/MWh, ordem de grandeza dos fatores médios mensais do SIN divulgados pelo MCTI para 2025.</li>
+    <li>CO2 evitável = CO2 dos motores auxiliares (195 g/kWh × 3,114 t CO2/t) menos a emissão da rede para a mesma energia, com 0,0461 t CO2/MWh, o fator médio anual do SIN em 2025 divulgado pelo MCTI.</li>
     <li>Validação: no Porto do Itaqui, o resultado fica 2,9% abaixo do inventário feito com os registros de escala da autoridade portuária (EMAP).</li></ul></div>
    <div><h3>Limitações</h3><ul>
     <li>Navios de passageiros e de cruzeiro não estão na base de escalas de carga.</li>
@@ -182,7 +182,8 @@ footer p{color:var(--mut);font-size:14px;margin:6px 0}
 
 <footer class="band">
  <div class="in">
-  <p><b>Como citar:</b> Cunha, D. R. (2026). Atlas de Prioridade de OPS no Brasil: CO2 dos motores auxiliares por berço, 2025.</p>
+  <p><b>Como citar:</b> Cunha, D. R. (2026). Atlas de Prioridade de OPS no Brasil: CO2 dos motores auxiliares por berço, 2025. https://ops-priority-atlas-br.vercel.app</p>
+  <p>Licença: <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a>. As estatísticas de escalas derivadas da ANTAQ seguem os termos de dados abertos da ANTAQ; EMSA THETIS-MRV e o estudo da IMO seguem seus próprios termos.</p>
   <p>Fontes: <a href="https://web3.antaq.gov.br/ea/sense/index.html">ANTAQ, Estatístico Aquaviário</a> · <a href="https://mrv.emsa.europa.eu/">EMSA, THETIS-MRV</a> · <a href="https://www.imo.org/en/ourwork/Environment/Pages/Fourth-IMO-Greenhouse-Gas-Study-2020.aspx">IMO, Fourth GHG Study 2020</a></p>
  </div>
 </footer>
@@ -274,7 +275,7 @@ function sim(){rng.value=N;$('nv').textContent=N;const p=cum[N]/TOT;
  document.querySelectorAll('#tb tbody tr').forEach((tr,i)=>tr.classList.toggle('sel',i<N));
  curve()}
 // berços da vitrine
-const FE=0.03,t20=cum[K]/TOT;
+const FE=0.0461,t20=cum[K]/TOT;
 const nEU=TOP.filter(b=>b.eu>40).length;
 $('tlead').textContent=`Juntos, os ${K} primeiros berços respondem por ${f0(t20*100)}% do CO2 que o OPS pode evitar no país. Em ${nEU} deles, mais de 40% das escalas são de navios que também operam em portos da União Europeia, onde a energia em terra passa a ser exigida para porta-contêineres e navios de passageiros a partir de 2030. As linhas destacadas acompanham a seleção do simulador.`;
 document.querySelector('#tb tbody').innerHTML=TOP.map(b=>`<tr><td class="n">${b.rk}</td><td class="w">${b.inst}</td><td>${b.berco}</td><td>${b.uf}</td><td>${b.seg}</td><td class="n">${f0(b.esc)}</td><td class="n">${f0((b.aux-b.mwh*FE)/100)*100>0?f0(Math.round((b.aux-b.mwh*FE)/100)*100):''}</td><td class="n">${f0(b.aux/b.atr*100)}%</td><td class="n">${f0(b.eu)}%</td></tr>`).join('');
